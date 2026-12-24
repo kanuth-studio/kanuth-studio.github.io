@@ -16,6 +16,7 @@
   a.btn { display: block; margin: 12px 0; padding: 16px; border-radius: 14px; font-weight: 700; text-decoration: none; }
   .open { background: #C6F24E; color: #0B1418; }
   .store { border: 1px solid #3A4E55; color: #F3F6F7; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -23,17 +24,36 @@
   <h1>Stadiom</h1>
   <p id="msg">Todos los estadios del mundo. Conquístalos con tu foto verificada.</p>
   <a class="btn open" id="open" href="#">Abrir en Stadiom</a>
-  <a class="btn store" href="https://apps.apple.com/app/id6823813690">Descargar en la App Store</a>
-  <a class="btn store" href="https://play.google.com/store/apps/details?id=com.granatestudios.stadiom">Descargar en Google Play</a>
+  <a class="btn store" id="ios" href="https://apps.apple.com/app/id6823813690">Descargar en la App Store</a>
+  <a class="btn store" id="android" href="https://play.google.com/store/apps/details?id=com.granatestudios.stadiom">Descargar en Google Play</a>
 </main>
 <script>
+  // Textos en el idioma del móvil: [general, estadio, perfil, abrir, App Store, Google Play]
+  var T = {
+    es: ['Todos los estadios del mundo. Conquístalos con tu foto verificada.', 'Mira este estadio en Stadiom. Si no tienes la app, descárgala gratis.', 'Mira los estadios que ha conquistado en Stadiom. Si no tienes la app, descárgala gratis.', 'Abrir en Stadiom', 'Descargar en la App Store', 'Descargar en Google Play'],
+    en: ['Stadiums from all over the world. Conquer them with your verified photo.', 'Check out this stadium on Stadiom. Don’t have the app? Download it for free.', 'See the stadiums they’ve conquered on Stadiom. Don’t have the app? Download it for free.', 'Open in Stadiom', 'Download on the App Store', 'Get it on Google Play'],
+    de: ['Stadien aus aller Welt. Erobere sie mit deinem verifizierten Foto.', 'Sieh dir dieses Stadion in Stadiom an. Noch keine App? Lade sie kostenlos.', 'Sieh dir die eroberten Stadien in Stadiom an. Noch keine App? Lade sie kostenlos.', 'In Stadiom öffnen', 'Im App Store laden', 'Bei Google Play laden'],
+    fr: ['Les stades du monde entier. Conquiers-les avec ta photo vérifiée.', 'Découvre ce stade sur Stadiom. Tu n’as pas l’app ? Télécharge-la gratuitement.', 'Découvre ses stades conquis sur Stadiom. Tu n’as pas l’app ? Télécharge-la gratuitement.', 'Ouvrir dans Stadiom', 'Télécharger dans l’App Store', 'Télécharger sur Google Play'],
+    pt: ['Estádios do mundo inteiro. Conquiste-os com sua foto verificada.', 'Veja este estádio no Stadiom. Não tem o app? Baixe grátis.', 'Veja os estádios que esta pessoa conquistou no Stadiom. Não tem o app? Baixe grátis.', 'Abrir no Stadiom', 'Baixar na App Store', 'Baixar no Google Play'],
+    it: ['Gli stadi di tutto il mondo. Conquistali con la tua foto verificata.', 'Guarda questo stadio su Stadiom. Non hai l’app? Scaricala gratis.', 'Guarda gli stadi che ha conquistato su Stadiom. Non hai l’app? Scaricala gratis.', 'Apri in Stadiom', 'Scarica dall’App Store', 'Scarica da Google Play']
+  };
+  var lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  if (!T[lang]) lang = 'en';
+  var x = T[lang], el = function (id) { return document.getElementById(id); };
+  document.documentElement.lang = lang;
+  el('msg').textContent = x[0]; el('open').textContent = x[3]; el('ios').textContent = x[4]; el('android').textContent = x[5];
+  // En el móvil, solo su tienda
+  var ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(ua)) el('android').hidden = true;
+  if (/Android/.test(ua)) el('ios').hidden = true;
+
   // /estadio/<id> o /usuario/<id>: el botón abre la app en esa pantalla (si la tienes)
   var m = location.pathname.match(/^\/(estadio|usuario)\/([A-Za-z0-9-]{1,40})\/?$/);
   var open = document.getElementById('open');
   if (m) {
     open.href = 'estadios://' + m[1] + '/' + m[2];
-    if (m[1] === 'estadio') document.getElementById('msg').textContent = 'Mira este estadio en Stadiom. Si no tienes la app, descárgala gratis.';
-    if (m[1] === 'usuario') document.getElementById('msg').textContent = 'Mira los estadios que ha conquistado en Stadiom. Si no tienes la app, descárgala gratis.';
+    if (m[1] === 'estadio') document.getElementById('msg').textContent = x[1];
+    if (m[1] === 'usuario') document.getElementById('msg').textContent = x[2];
   } else {
     open.style.display = 'none';
   }

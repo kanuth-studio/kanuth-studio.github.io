@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["U7AY7SWJLL.com.granatestudios.stadiom"],
+        "components": [
+          { "/": "/estadio/*", "comment": "Ficha de un estadio" },
+          { "/": "/usuario/*", "comment": "Perfil" }
+        ]
+      }
+    ]
+  }
+}
